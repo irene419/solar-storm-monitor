@@ -1,5 +1,12 @@
 import { NavLink, useNavigate } from "react-router-dom";
 
+const SIDEBAR_BG =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfND32gOinGmvYyR0BFzeL8mUO2-Q30N-y7uPWMCXIew&s=10";
+const linkClass = ({ isActive }) =>
+  `px-3 py-2 rounded-md transition-colors text-sm font-medium ${
+    isActive ? "bg-white/15 text-white" : "hover:bg-white/10"
+  }`;
+
 export default function Sidebar({ mobileOpen, onClose }) {
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
@@ -11,6 +18,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
     { label: "Aurora Guide", path: "/aurora-guide" },
     { label: "Storm History", path: "/storm-history" },
     { label: "Learn", path: "/learn" },
+    { label: "GPS & Navigation", path: "/gps-navigation" },
   ];
 
   function handleLogout() {
@@ -22,9 +30,12 @@ export default function Sidebar({ mobileOpen, onClose }) {
 
   return (
     <aside
-      className={`w-64 h-screen bg-slate-900 text-slate-100 flex flex-col p-4 fixed top-0 left-0 z-50 transform transition-transform duration-200 md:translate-x-0 ${
+      className={`w-64 h-screen text-slate-100 flex flex-col p-4 fixed top-0 left-0 z-50 transform transition-transform duration-200 md:translate-x-0 bg-cover bg-center ${
         mobileOpen ? "translate-x-0" : "-translate-x-full"
       }`}
+      style={{
+        backgroundImage: `linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.75)), url(${SIDEBAR_BG})`,
+      }}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2 px-2">
@@ -39,61 +50,37 @@ export default function Sidebar({ mobileOpen, onClose }) {
           </svg>
         </button>
       </div>
-      <div className="border-b border-slate-700 mb-6"></div>
+      <div className="border-b border-white/20 mb-6"></div>
+
       <nav className="flex flex-col gap-1 flex-1">
         {navItems.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            onClick={onClose}
-            className={({ isActive }) =>
-              `px-3 py-2 rounded-md transition-colors text-sm font-medium ${
-                isActive ? "bg-slate-800 text-white" : "hover:bg-slate-800"
-              }`
-            }
-          >
+          <NavLink key={item.path} to={item.path} onClick={onClose} className={linkClass}>
             {item.label}
           </NavLink>
         ))}
         {token && (
           <>
-            <div className="border-b border-slate-700 my-2"></div>
-            <NavLink
-              to="/my-alerts"
-              onClick={onClose}
-              className={({ isActive }) =>
-                `px-3 py-2 rounded-md transition-colors text-sm font-medium ${
-                  isActive ? "bg-slate-800 text-white" : "hover:bg-slate-800"
-                }`
-              }
-            >
+            <div className="border-b border-white/20 my-2"></div>
+            <NavLink to="/my-alerts" onClick={onClose} className={linkClass}>
               My Alerts
             </NavLink>
-            <NavLink
-              to="/my-sightings"
-              onClick={onClose}
-              className={({ isActive }) =>
-                `px-3 py-2 rounded-md transition-colors text-sm font-medium ${
-                  isActive ? "bg-slate-800 text-white" : "hover:bg-slate-800"
-                }`
-              }
-            >
+            <NavLink to="/my-sightings" onClick={onClose} className={linkClass}>
               My Sightings
             </NavLink>
           </>
         )}
       </nav>
 
-      <div className="border-t border-slate-700 pt-3">
+      <div className="border-t border-white/20 pt-3">
         {token ? (
           <div className="px-2">
-            <p className="text-xs text-slate-400 mb-2 truncate">{userEmail}</p>
-            <button onClick={handleLogout} className="text-sm text-slate-300 hover:text-white transition-colors">
+            <p className="text-xs text-slate-300 mb-2 truncate">{userEmail}</p>
+            <button onClick={handleLogout} className="text-sm text-slate-200 hover:text-white transition-colors">
               Log Out
             </button>
           </div>
         ) : (
-          <NavLink to="/login" onClick={onClose} className="block px-3 py-2 rounded-md text-sm font-medium hover:bg-slate-800">
+          <NavLink to="/login" onClick={onClose} className="block px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">
             Log In
           </NavLink>
         )}

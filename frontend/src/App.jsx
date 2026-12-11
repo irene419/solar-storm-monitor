@@ -9,6 +9,8 @@ import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import MyAlertsPage from "./pages/MyAlertsPage";
 import MySightingsPage from "./pages/MySightingsPage";
+import GpsNavigation from "./pages/GpsAndNavigation";
+
 
 function App() {
   return (
@@ -23,6 +25,7 @@ function App() {
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/my-alerts" element={<MyAlertsPage />} />
         <Route path="/my-sightings" element={<MySightingsPage />} />
+        <Route path="/gps-navigation" element={<GpsNavigation />} />
       </Routes>
     </DashboardLayout>
   );
