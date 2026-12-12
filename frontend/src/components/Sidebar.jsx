@@ -12,9 +12,9 @@ const SIDEBAR_BG =
 
 const MAIN = [
   { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
-  { to: "/aurora-guide", label: "Aurora Guide", icon: Sparkles },
   { to: "/electric-grid-watch", label: "Electric Grid Watch", icon: Zap },
   { to: "/gps-navigation", label: "GPS & Navigation", icon: Navigation },
+  { to: "/aurora-guide", label: "Aurora Guide", icon: Sparkles },
   { to: "/storm-history", label: "Storm History", icon: History },
   { to: "/learn", label: "Learn", icon: BookOpen },
 ];
