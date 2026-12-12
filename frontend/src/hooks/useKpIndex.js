@@ -1,25 +1,36 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-const KP_API_URL = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json";
+const URL = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json";
 
 export function useKpIndex() {
-  const [data, setData] = useState(null);
-  const [status, setStatus] = useState("loading"); // loading | success | error
+  const [state, setState] = useState({ data: null, status: "loading" });
 
   useEffect(() => {
-    async function fetchKp() {
-      try {
-        const response = await fetch(KP_API_URL);
-        if (!response.ok) throw new Error("Request failed");
-        const json = await response.json();
-        setData(json);
-        setStatus("success");
-      } catch (err) {
-        setStatus("error");
-      }
-    }
-    fetchKp();
+    let cancelled = false;
+    const load = () =>
+      fetch(URL)
+        .then((r) => {
+          if (!r.ok) throw new Error("bad response");
+          return r.json();
+        })
+        .then((raw) => {
+          const rows = Array.isArray(raw[0])
+            ? raw.slice(1).map((r) => Object.fromEntries(raw[0].map((k, i) => [k, r[i]])))
+            : raw;
+          const data = rows
+            .map((r) => ({ ...r, Kp: r.Kp ?? r.kp ?? r.kp_index }))
+            .filter((r) => r.Kp != null && r.Kp !== "" && Number.isFinite(Number(r.Kp)));
+          if (!data.length) throw new Error("no readings");
+          if (!cancelled) setState({ data, status: "success" });
+        })
+        .catch(() => !cancelled && setState((s) => (s.data ? s : { data: null, status: "error" })));
+    load();
+    const id = setInterval(load, 300000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
   }, []);
 
-  return { data, status };
+  return state;
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../api";
 
 export default function SignupPage() {
@@ -25,44 +25,41 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="max-w-sm mx-auto mt-16">
-      <h1 className="text-2xl font-bold text-slate-800 mb-1">Create Account</h1>
-      <p className="text-slate-500 text-sm mb-6">Save alerts and sightings tied to your own account.</p>
+    <div className="mx-auto mt-16 max-w-sm">
+      <h1 className="page-title">Create Account</h1>
+      <p className="page-sub mb-6">Save alerts and sightings tied to your own account.</p>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-lg border border-slate-200 p-6 shadow-sm">
-        {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
+      <form onSubmit={handleSubmit} className="panel p-6">
+        {error && <p className="mb-4 text-sm text-alert">{error}</p>}
 
-        <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+        <label className="field-label">Email</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm mb-4"
+          className="field mb-4"
           placeholder="you@example.com"
         />
 
-        <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+        <label className="field-label">Password</label>
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm mb-6"
+          className="field mb-6"
           placeholder="••••••••"
         />
 
-        <button
-          type="submit"
-          className="w-full bg-slate-900 text-white rounded-md py-2 text-sm font-medium hover:bg-slate-800 transition-colors"
-        >
+        <button type="submit" className="btn-primary w-full">
           Sign Up
         </button>
       </form>
 
-      <p className="text-sm text-slate-500 mt-4 text-center">
+      <p className="mt-4 text-center text-sm text-slate-400">
         Already have an account?{" "}
-        <a href="/login" className="text-slate-800 font-medium underline">
+        <Link to="/login" className="font-medium text-accent hover:underline">
           Log in
-        </a>
+        </Link>
       </p>
     </div>
   );

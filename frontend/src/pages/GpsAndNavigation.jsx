@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useKpIndex } from "../hooks/useKpIndex";
+import { getOvation, useNoaa } from "../lib/noaa";
+import AuroraOvalMap from "../components/AuroraOvalMap";
 
 const ALERTS_URL = "https://services.swpc.noaa.gov/products/alerts.json";
 
@@ -25,6 +27,14 @@ function ionoLevel(kp) {
   if (kp < 4) return { label: "Quiet", tone: "green", note: "Low geomagnetic disturbance" };
   if (kp < 6) return { label: "Moderate", tone: "amber", note: "Some disturbance possible" };
   return { label: "High", tone: "red", note: "Significant disturbance likely" };
+}
+
+// Estimated from Kp only. This is not a measured S4 reading.
+function signalLevel(kp) {
+  if (kp == null) return { label: "N/A", tone: "slate", note: "No data available" };
+  if (kp < 5) return { label: "Low", tone: "green", note: "Estimated from Kp, not measured" };
+  if (kp < 7) return { label: "Elevated", tone: "amber", note: "Estimated from Kp, mainly high latitudes" };
+  return { label: "High", tone: "red", note: "Estimated from Kp, wider areas affected" };
 }
 
 function parseAlert(a) {
@@ -134,6 +144,8 @@ const CONSTELLATIONS = [
 export default function GpsNavigation() {
   const { data: kpData, status: kpStatus } = useKpIndex();
   const { alerts, status: alertStatus } = useSwpcAlerts();
+  const ov = useNoaa(getOvation);
+  const [hemi, setHemi] = useState("north");
 
   const kpOk = kpStatus === "success" && kpData && kpData.length > 0;
   const latestKp = kpOk ? kpData[kpData.length - 1].Kp : null;
@@ -141,6 +153,7 @@ export default function GpsNavigation() {
 
   const gps = gpsLevel(latestKp);
   const iono = ionoLevel(latestKp);
+  const sig = signalLevel(latestKp);
 
   return (
     <>
@@ -195,12 +208,12 @@ export default function GpsNavigation() {
         />
         <StatusCard
           label="Signal Disturbance"
-          value="No live feed"
-          tone="slate"
-          note="Needs receiver (S4) data"
+          value={sig.label}
+          tone={sig.tone}
+          note={sig.note}
           info={{
-            what: "S4 measures how much GPS signal strength flickers (scintillation).",
-            concerning: "S4 above about 0.5 is strong scintillation.",
+            what: "An estimate of GPS signal flicker (scintillation) risk, worked out from the Kp index. It is not a measured S4 reading.",
+            concerning: "Kp reaches 5 or higher, especially at high latitudes.",
             everyday: "Strong flicker can make a receiver lose lock on satellites.",
           }}
         />
@@ -221,10 +234,28 @@ export default function GpsNavigation() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
         <div className={`${glass} p-5 lg:col-span-2`}>
           <h2 className="text-lg font-semibold text-white mb-3">Global GPS Impact Map</h2>
-          <div className="h-64 rounded-lg border border-dashed border-white/30 flex items-center justify-center text-center text-sm text-slate-300 p-4">
-            Map not connected yet. Plug in a global TEC or scintillation data source here (for example
-            NOAA SWPC's GloTEC product) to show where disturbances are occurring.
+          <div className="flex gap-1 mb-3" role="group" aria-label="Hemisphere">
+            {["north", "south"].map((h) => (
+              <button
+                key={h}
+                onClick={() => setHemi(h)}
+                className={`px-3 py-1 rounded-md text-xs capitalize ${hemi === h ? "bg-white/25 text-white" : "text-slate-300 hover:bg-white/10"}`}
+              >
+                {h}
+              </button>
+            ))}
           </div>
+          {ov.data ? (
+            <div className="max-w-xs mx-auto">
+              <AuroraOvalMap coordinates={ov.data.coordinates} hemisphere={hemi} />
+            </div>
+          ) : (
+            <p className="text-sm text-slate-300">{ov.loading ? "Loading…" : `Map unavailable: ${ov.error}`}</p>
+          )}
+          <p className="text-xs text-slate-400 mt-3">
+            Shows the auroral oval, where disturbance to GPS and HF radio tends to be strongest. It is not a measured
+            TEC or scintillation map.
+          </p>
         </div>
 
         <div className={`${glass} p-5`}>
@@ -259,7 +290,7 @@ export default function GpsNavigation() {
           </div>
           <KpTrend values={kpSeries} />
           <p className="text-xs text-slate-400 mt-2">
-            Recent readings. TEC and S4 lines will appear once those feeds are connected.
+            Last 24 readings (3-hourly, about 3 days).
           </p>
         </div>
 

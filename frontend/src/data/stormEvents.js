@@ -1,0 +1,86 @@
+// image: remote URL, or a local path like "/images/history/1859.jpg" once downloaded.
+// credit/href: shown under the image. detail: optional extra paragraph.
+const ILLUSTRATIVE = "Illustrative image";
+
+export const STORM_EVENTS = [
+  {
+    year: "1859", date: "September 1859", title: "The Carrington Event", level: "Extreme geomagnetic storm", learn: true,
+    image: "https://images.openai.com/static-rsc-4/MuJXSJpCAYm672uLTMLLQQu1_YaQ1nI0DvZ1Rh4XMJpxckivSMawqpaWnrVbSEi-SBCSp8NWKw0h_iF97P-Nzb7F31iEJvd2D5yyqEn5EWyKMShSS3-7Sfj0UVjtd-R5pR7TjEpIlP-38XhnsAFeqEf91jPNEYf6KIiNXiD-q7k?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "The famous Carrington Event is considered the strongest geomagnetic storm in recorded history. Astronomer Richard Carrington observed an intense solar flare. The resulting storm produced spectacular auroras and disrupted telegraph systems across the world. Some telegraph offices experienced electrical sparks and fires.",
+    detail: "Telegraph systems worldwide sparked and shocked operators, and some offices caught fire, even after telegraph wires were disconnected from their power supplies.",
+    why: "Imagine the effects of such a storm on today's interconnected power and communication networks.",
+  },
+  {
+    year: "1872", date: "1872", title: "The Great Aurora Storm", level: "Extreme geomagnetic storm", learn: true,
+    image: "https://images.openai.com/static-rsc-4/qT3LfFDc3IzK3ZNkh2rOLGxFauleokEiR0Iqxmbx2QhbLyB64TXrbI141iBbw-0vaDcmNfxrQ8MbawO0Ec5iRZq2HGGinzyWSUqUTeXeldPJq7rnSSYD3ieifH-Dj152Bxh7T6RhQfUMi-sPJTCpUyCjaUgHA-xChJYHMHk2Z4o?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "One of the largest geomagnetic storms documented in the nineteenth century. Auroras were reported across parts of Asia, Africa, Europe and other regions. Telegraph networks and submarine communication cables also experienced serious disruptions.",
+    detail: "",
+    why: "This event demonstrates that powerful solar storms can affect regions far beyond the polar areas.",
+  },
+  {
+    year: "1921", date: "1921", title: "The New York Railroad Storm", level: "Extreme geomagnetic storm", learn: true,
+    image: "https://images.openai.com/static-rsc-4/xQWbudj77SSFQAhr7YxVTuOEOmu3l9QcaBZNWAURsJyfm5c_OpC4l-dZa5POVy-bJYBjrbMuVVD1rsMUmKn6B-PkjyJAmeh7HDAAXfPK7AGsUi5-RMugL2tjVb15BMvVOOYalMw6N6pn_jEZKxyQeqiCLPHaxouloqEuBLRvQEw?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "A powerful geomagnetic storm disrupted railway telegraph and telephone systems in New York. Electrical currents interfered with railway signalling and communication equipment, while spectacular auroras appeared in the night sky.",
+    detail: "",
+    why: "It demonstrated how geomagnetic disturbances could interfere with critical infrastructure, even before modern electricity networks became widespread.",
+  },
+  {
+    year: "1967", date: "1967", title: "The Cold War Solar Storm", level: "Major space-weather event", learn: false,
+    image: "https://images.openai.com/static-rsc-4/1lXYt4dbtV-E28vNt6G9KVacQQUDFq6pdzZui-nymdGN-adqSz2zNrCGEvHpMFjjeqyiQp511VTi-1V5WWoY2OQF_h0MerQt-6GWpGbo50aSYXKJ8iKzvAkxkPoBEf_YpwRt4GSDkq3gWA88JBWM3N-CinZSmHSSXc3f26KLWAM?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "A powerful solar radio burst disrupted military radar and radio communications in polar regions. During the Cold War, military officials initially suspected hostile interference. Space-weather forecasters identified the Sun as the cause, helping prevent a dangerous misunderstanding.",
+    detail: "",
+    why: "Solar storms can affect national security and critical communications, not just electricity and satellites.",
+  },
+  {
+    year: "1972", date: "1972", title: "The Space Age Solar Superstorm", level: "Severe solar and geomagnetic event", learn: false,
+    image: "https://images.openai.com/static-rsc-4/DITRYH9ACmPKaleAIAbrC6D0E6Povwh-kQR_YGiWojLYnPRrj592IGKDGdABpSLdehkH8DbJZ-u_LT3AQVaohc0lpEBHXaFwjOZ02t1uUYFJbfkaxVJtryMevVOOiVV3-4LYz2RRcz8nyYziLkNcjsxFGlip1-gDFtebvARAdyk?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "Powerful solar eruptions produced intense radiation and geomagnetic disturbances. Radio communications were disrupted, television broadcasts experienced interference, and the event raised concerns about radiation exposure for astronauts and spacecraft.",
+    detail: "Historical accounts also associate the storm with the accidental detonation of magnetic sea mines, although this attribution is not certain.",
+    why: "It demonstrated the risks solar storms pose to space exploration and military technology.",
+  },
+  {
+    year: "1989", date: "March 1989", title: "The Quebec Blackout", level: "Major power-grid disruption", learn: true,
+    image: "https://images.openai.com/static-rsc-4/Rcc5xyX5yoRyHgdFbX9GLLQL-EaSkXbQe-h5g6aZVnENnrU2x_VOm8p-PwB-qmtRtWRbKSshJ2yPAj4ViFt_UPv7qO45e2q8fDqbtjB3bjmXZ98auiyJMfNmJwT4S54Zq3q5a9_9LD2q0SSVPGd-oTRUQvWz-jSKdGN9d_8RBp0?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "A powerful geomagnetic storm generated currents in electrical infrastructure, overwhelming parts of Quebec's power system. Millions of people lost electricity for approximately nine hours.",
+    detail: "The induced currents collapsed Quebec's entire power grid within 90 seconds, leaving about 6 million people without electricity for roughly 9 hours.",
+    why: "This is one of the clearest real-world examples of a solar storm disrupting a modern electricity grid.",
+  },
+  {
+    year: "2003", date: "October 2003", title: "The Halloween Solar Storms", level: "Severe space-weather event", learn: true,
+    image: "https://images.openai.com/static-rsc-4/kLNMe9bPxl5-vu_Yvty06l5z8ipT2msas8uMjXO9ekO_R5rsl1ZqOG863kokzIrSTnTp5-hKzLvuiSv3J31UILmkIxDPUPdKKUOYZDew5tgWyR0JrVjJ4aYZDDm_rayTeIcoMacavuIN9Ky6MKc50UVk0ipT7JBJa4kV4Zg_Z5E?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "A series of powerful solar eruptions caused geomagnetic disturbances, radio communication blackouts and satellite anomalies. Airlines rerouted flights, and astronauts aboard the International Space Station took precautions. The FAA's GPS augmentation system also experienced an outage lasting approximately 30 hours.",
+    detail: "The storms also caused a power outage in parts of Sweden and are among the strongest of the modern satellite era.",
+    why: "It showed how multiple modern technologies can be affected by one period of intense solar activity.",
+  },
+  {
+    year: "2012", date: "July 2012", title: "The Near-Miss Superstorm", level: "Earth narrowly avoided a major event", learn: true,
+    image: "https://images.openai.com/static-rsc-4/LI-i8xq7rEA3iLaMVC-rAejCB4Lb3Kfy-UgR1yZoIP3O3i4LT0Xc5kMKO4p3X3Ie4GgHto0a7HP2YPqfWkgO2wc7uMZmNx5jFf0OD54dtIhOTpwdjYvlfaSEbAeAdFtniLqAZYdAdXwJXA_VkTN9Zi8TPitOkkQrNPzAV8gJkRM?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "An exceptionally powerful coronal mass ejection travelled through Earth's orbital region but missed our planet. NASA researchers found that a direct impact could have produced a storm comparable to the Carrington Event.",
+    detail: "One of the fastest CMEs ever recorded missed Earth by about a week. It struck NASA's STEREO-A spacecraft instead, giving scientists the only direct measurements ever taken from inside a storm of that intensity.",
+    why: "A dangerous solar eruption does not have to hit Earth to remind us how vulnerable we could be.",
+  },
+  {
+    year: "2022", date: "February 2022", title: "The Starlink Satellite Loss", level: "Geomagnetic storm, satellite disruption", learn: true,
+    image: "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a005100/a005193/multiField_11-30-2023a_magnetosphere_anim_3x3Hyperwall-01500_print.jpg",
+    credit: "NASA visualization of Earth's magnetosphere", href: "https://svs.gsfc.nasa.gov/",
+    summary: "On February 3, 2022, SpaceX launched 49 Starlink satellites into low Earth orbit. Shortly afterwards, geomagnetic storms heated Earth's upper atmosphere, causing it to expand and become denser. The satellites were still orbiting at a relatively low altitude, where the increased atmospheric density produced much greater drag than expected. SpaceX placed the satellites into a low-drag safe mode to try to protect them, but the increased drag prevented many from raising their orbits. Eventually, 38 of the 49 satellites re-entered Earth's atmosphere and were lost.",
+    detail: "It took only a moderate storm to cause this much loss.",
+    why: "Solar storms can affect modern satellite infrastructure without directly damaging satellites. Changes in the upper atmosphere alone can disrupt their orbits and cause significant losses.",
+  },
+  {
+    year: "2024", date: "May 2024", title: "The Gannon Solar Storm", level: "G5, extreme geomagnetic storm", learn: true,
+    image: "https://images.openai.com/static-rsc-4/q4F5c2CCUTWV-t2Zcxskso1P18DlR7UOhqb6mBUzwkzQ9Xe4BTONn_hTV5RAKyTFiQu9AyekxvvIhHFB9o6j3JtfxciVQdY0WLlekvjrsznXQ5HLgu5row3JRkVE5Ffl6qOSBsY5oen9CydYWMn6bxcGLQlhesS_JEmt9MVB2ng?purpose=inline",
+    credit: ILLUSTRATIVE, href: "",
+    summary: "Multiple Earth-directed coronal mass ejections produced the strongest geomagnetic storm in approximately two decades. Auroras became visible at unusually low latitudes, while increased atmospheric drag affected low-Earth-orbit satellites.",
+    detail: "",
+    why: "It demonstrated that even in the modern satellite era, powerful solar storms can have widespread effects.",
+  },
+];

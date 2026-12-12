@@ -1,3 +1,5 @@
+const VIDEO_ID = "OT6XUHVyuHw";
+
 const topics = [
   {
     title: "The Sun Can Erupt",
@@ -17,6 +19,23 @@ const topics = [
     wide: true,
     body: "A strong geomagnetic storm can produce spectacular auroras, but it can also interfere with satellites, GPS, radio communications, and electrical power systems. Rapid changes in Earth's magnetic field can induce currents in long conductors, including power-transmission networks, potentially placing stress on transformers and contributing to grid instability or outages.",
   },
+  {
+    title: "The Solar Cycle",
+    body: "The Sun's activity rises and falls in a cycle of roughly 11 years. Near solar minimum, flares and CMEs are rare. Near solar maximum, sunspots multiply and eruptions become far more frequent. Big storms can still happen at any point in the cycle, but they are more likely around the peak. Solar Cycle 25 reached its peak activity period around 2024–2025.",
+  },
+  {
+    title: "How Storms Are Measured",
+    body: "Flares are ranked by their X-ray brightness in classes A, B, C, M, and X, and each class is ten times stronger than the one before it. Geomagnetic storms are rated by NOAA on a scale from G1 (minor) to G5 (extreme). Radiation storms (S1–S5) and radio blackouts (R1–R5) have their own scales too.",
+  },
+  
+  {
+    title: "Why Do Auroras Happen?",
+    body: "During a geomagnetic storm, charged particles are funneled along Earth's magnetic field lines toward the polar regions. There they collide with atoms and molecules in the upper atmosphere and make them glow. Oxygen produces green and red light, while nitrogen produces blue and purple. Stronger storms push the auroral oval farther from the poles, so more people can see it.",
+  },
+  {
+    title: "How We Monitor and Prepare",
+    body: "Spacecraft such as SOHO and the Solar Dynamics Observatory watch the Sun continuously, while satellites positioned between the Sun and Earth measure incoming solar wind and can give roughly 15–60 minutes of warning before a CME arrives. Agencies like NOAA's Space Weather Prediction Center issue alerts, so satellite operators can put spacecraft in safe mode, power grid operators can adjust their systems, and airlines can reroute flights near the poles.",
+  },
 ];
 
 export default function LearnPage() {
@@ -28,6 +47,7 @@ export default function LearnPage() {
       </p>
       <div className="border-b border-white/20 my-6"></div>
 
+      {/* Topic cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {topics.map((topic) => (
           <div
@@ -44,6 +64,33 @@ export default function LearnPage() {
             ))}
           </div>
         ))}
+      </div>
+
+      {/* Recommended video (at the end) */}
+      <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-5 shadow-lg mt-4">
+        <h2 className="text-lg font-semibold text-white mb-1">Recommended Watch</h2>
+        <p className="text-sm text-slate-300 mb-4">
+          A documentary on solar storms that's worth your time if you want to see these ideas explained visually.
+        </p>
+
+        <div className="aspect-video w-full overflow-hidden rounded-lg">
+          <iframe
+            className="w-full h-full"
+            src={`https://www.youtube.com/embed/${VIDEO_ID}`}
+            title="Solar storms documentary"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        </div>
+
+        <a
+          href={`https://www.youtube.com/watch?v=${VIDEO_ID}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block mt-3 text-sm text-sky-300 hover:text-sky-200 underline"
+        >
+          Watch on YouTube
+        </a>
       </div>
     </>
   );

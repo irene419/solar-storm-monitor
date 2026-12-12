@@ -1,1 +1,94 @@
 @import "tailwindcss";
+
+@theme {
+  --color-space-950: #050a14;
+  --color-space-900: #0a1220;
+  --color-space-800: #101a2e;
+  --color-line: #1c2a44;
+  --color-accent: #22d3ee;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-alert: #f87171;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-space-950);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Background layers: sit behind everything, never over the data */
+.starfield {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 90px 70px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 160px 120px, rgba(186, 230, 253, 0.7), transparent),
+    radial-gradient(1px 1px at 40px 150px, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 200px 200px, 260px 260px, 340px 340px, 150px 150px;
+  animation: star-drift 300s linear infinite;
+}
+
+@keyframes star-drift {
+  to {
+    background-position: 0 400px, 0 520px, 0 680px, 0 300px;
+  }
+}
+
+.aurora-glow {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(34, 211, 238, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 18% 0%, rgba(52, 211, 153, 0.09), transparent 70%);
+}
+
+/* Short fade between pages */
+.page-enter {
+  animation: page-enter 220ms ease-out;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starfield,
+  .page-enter {
+    animation: none;
+  }
+}
+
+/* Shared component classes: keep every page consistent */
+@layer components {
+  .panel {
+    @apply rounded-md border border-line bg-space-900/80 backdrop-blur-sm;
+  }
+  .field {
+    @apply w-full rounded-md border border-line bg-space-950 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+  .field-label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-slate-400;
+  }
+  .btn-primary {
+    @apply rounded-md bg-accent px-4 py-2 text-sm font-medium text-space-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+  .btn-link {
+    @apply text-sm text-slate-300 transition-colors hover:text-white;
+  }
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-slate-100;
+  }
+  .page-sub {
+    @apply mt-1 text-sm text-slate-400;
+  }
+}

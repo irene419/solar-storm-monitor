@@ -69,77 +69,80 @@ export default function MyAlertsPage() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold text-slate-800">My Alerts</h1>
-      <p className="text-slate-500 mt-2">Get an alert when Kp reaches your set level.</p>
-      <div className="border-b border-slate-200 my-6"></div>
+      <h1 className="page-title">My Alerts</h1>
+      <p className="page-sub">Get an alert when Kp reaches your set level.</p>
+      <div className="my-6 border-b border-line"></div>
 
-      {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
+      {error && <p className="mb-4 text-sm text-alert">{error}</p>}
 
-      <form onSubmit={handleCreate} className="bg-white rounded-lg border border-slate-200 p-5 shadow-sm mb-6 flex gap-3 items-end">
+      <form onSubmit={handleCreate} className="panel mb-6 flex flex-wrap items-end gap-3 p-5">
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1">Metric</label>
-          <select value={metric} onChange={(e) => setMetric(e.target.value)} className="border border-slate-300 rounded-md px-3 py-2 text-sm">
+          <label className="field-label">Metric</label>
+          <select value={metric} onChange={(e) => setMetric(e.target.value)} className="field w-auto">
             <option>Kp Index</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-500 mb-1">Threshold</label>
+          <label className="field-label">Threshold</label>
           <input
             type="number"
             step="0.1"
             value={threshold}
             onChange={(e) => setThreshold(e.target.value)}
-            className="border border-slate-300 rounded-md px-3 py-2 text-sm w-32"
+            className="field w-32 font-mono"
             placeholder="e.g. 5"
             required
           />
         </div>
-        <button type="submit" className="bg-slate-900 text-white rounded-md px-4 py-2 text-sm font-medium hover:bg-slate-800">
+        <button type="submit" className="btn-primary">
           Add Alert
         </button>
       </form>
 
-      <div className="bg-white rounded-lg border border-slate-200 shadow-sm">
+      <div className="panel">
         {loading ? (
-          <p className="p-5 text-sm text-slate-400">Loading…</p>
+          <p className="p-5 text-sm text-slate-500">Loading…</p>
         ) : alerts.length === 0 ? (
-          <p className="p-5 text-sm text-slate-400">No alerts saved yet.</p>
+          <p className="p-5 text-sm text-slate-500">No alerts saved yet.</p>
         ) : (
           alerts.map((alert) => (
-            <div key={alert.id} className="flex justify-between items-center p-4 border-b border-slate-100 last:border-0">
+            <div key={alert.id} className="flex items-center justify-between border-b border-line p-4 last:border-0">
               {editingId === alert.id ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-slate-700">Notify me when <strong>{alert.metric}</strong> crosses</span>
+                  <span className="text-sm text-slate-300">
+                    Notify me when <strong className="text-slate-100">{alert.metric}</strong> crosses
+                  </span>
                   <input
                     type="number"
                     step="0.1"
                     value={editValue}
                     onChange={(e) => setEditValue(e.target.value)}
-                    className="border border-slate-300 rounded-md px-2 py-1 text-sm w-20"
+                    className="field w-20 font-mono"
                   />
                 </div>
               ) : (
-                <span className="text-sm text-slate-700">
-                  Notify me when <strong>{alert.metric}</strong> crosses <strong>{alert.threshold_value}</strong>
+                <span className="text-sm text-slate-300">
+                  Notify me when <strong className="text-slate-100">{alert.metric}</strong> crosses{" "}
+                  <strong className="font-mono text-accent">{alert.threshold_value}</strong>
                 </span>
               )}
 
               <div className="flex gap-3">
                 {editingId === alert.id ? (
                   <>
-                    <button onClick={() => handleSaveEdit(alert.id)} className="text-sm text-green-700 hover:text-green-900">
+                    <button onClick={() => handleSaveEdit(alert.id)} className="text-sm text-ok hover:text-emerald-300">
                       Save
                     </button>
-                    <button onClick={() => setEditingId(null)} className="text-sm text-slate-500 hover:text-slate-700">
+                    <button onClick={() => setEditingId(null)} className="btn-link">
                       Cancel
                     </button>
                   </>
                 ) : (
                   <>
-                    <button onClick={() => startEdit(alert)} className="text-sm text-slate-600 hover:text-slate-900">
+                    <button onClick={() => startEdit(alert)} className="btn-link">
                       Edit
                     </button>
-                    <button onClick={() => handleDelete(alert.id)} className="text-sm text-red-600 hover:text-red-800">
+                    <button onClick={() => handleDelete(alert.id)} className="text-sm text-alert hover:text-red-300">
                       Delete
                     </button>
                   </>

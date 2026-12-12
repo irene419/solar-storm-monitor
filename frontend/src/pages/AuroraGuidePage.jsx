@@ -2,6 +2,7 @@ import { useKpIndex } from "../hooks/useKpIndex";
 import { getKpLevel } from "../utils/kpLevels";
 import { auroraVisibility, getAuroraRangeIndex } from "../utils/auroraVisibility";
 import { glass, StatusCard, kpTone } from "../components/ui";
+import AuroraVisibility from "../components/AuroraVisibility";
 
 // Download images into frontend/public/images/ and list them here.
 // Any image that fails to load hides itself.
@@ -71,6 +72,9 @@ export default function AuroraGuidePage() {
           note="Kp range for current conditions"
         />
       </div>
+
+      {/* Where aurora is visible now */}
+      <AuroraVisibility />
 
       {/* Gallery */}
       <div className="mb-6">
