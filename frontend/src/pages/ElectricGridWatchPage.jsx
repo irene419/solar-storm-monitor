@@ -80,7 +80,7 @@ export default function ElectricGridWatchPage() {
         </p>
         <p className="text-sm text-slate-300 leading-relaxed mt-2">{impact.detail}</p>
         <p className="text-xs text-slate-400 mt-3">
-          Based on the Kp index and live solar wind readings. It is not a measurement of actual grid conditions.
+          Based on the Kp index and live solar wind readings. 
         </p>
       </div>
 
