@@ -7,6 +7,7 @@ from routes.auth import auth_bp
 from routes.alert_rules import alert_rules_bp
 from routes.sightings import sightings_bp
 
+
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
@@ -34,4 +35,3 @@ app = create_app()
 
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
-    
